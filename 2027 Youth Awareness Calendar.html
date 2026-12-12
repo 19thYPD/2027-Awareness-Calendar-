@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>2027 Youth Awareness Calendar</title>
+<meta name="claude:search" content="A month-by-month 2027 awareness calendar for young people aged 13 to 26. Each month shows a calendar grid with health, rights and wellbeing topics placed in separate weeks, plus the monthly digital campaign. Also known as a youth health campaign planner or content calendar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky month tabs, then a real Monday-first month grid with one topic bar per week, then week-by-week detail below. */
+:root{
+  --bg:#F2F4FB; --surface:#FFFFFF; --fg:#13162B; --muted:#5A607A; --line:#DCE0EE;
+  --accent:#2E47F0; --accent-fg:#FFFFFF; --soft:#E7EAFB;
+  --bar-l:.90; --bar-c:.07; --bar-fg-l:.28; --chip-l:.52; --chip-c:.17;
+  --display:'Bricolage Grotesque','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1020; --surface:#161A30; --fg:#ECEEFA; --muted:#9AA1BF; --line:#2A3050;
+    --accent:#8C9BFF; --accent-fg:#0D1020; --soft:#1F2547;
+    --bar-l:.34; --bar-c:.09; --bar-fg-l:.93; --chip-l:.72; --chip-c:.14; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1020; --surface:#161A30; --fg:#ECEEFA; --muted:#9AA1BF; --line:#2A3050;
+  --accent:#8C9BFF; --accent-fg:#0D1020; --soft:#1F2547;
+  --bar-l:.34; --bar-c:.09; --bar-fg-l:.93; --chip-l:.72; --chip-c:.14; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+header.top{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,50px);line-height:1.04;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 .hash{color:var(--accent)}
+.tag{color:var(--muted);max-width:60ch;margin:4px 0 0}
+nav.months{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.tabs button{flex:0 0 auto;font:600 13px var(--body);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button:hover{color:var(--fg);border-color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mhead{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.mhead h2{font-family:var(--display);font-size:clamp(24px,4.6vw,36px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.mhead .themes{color:var(--muted);margin:0}
+.activation{margin-top:6px;padding:14px 16px;background:var(--soft);border-radius:10px;max-width:70ch}
+.activation b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.activation q{font-family:var(--display);font-weight:700;font-size:18px;quotes:"\201C" "\201D"}
+.activation p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:28px}
+.dow,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:4px}
+.dow{padding-bottom:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:center}
+.wk{margin-top:6px}
+.day{font-variant-numeric:tabular-nums;font-size:13px;padding:4px 6px;min-height:26px;color:var(--fg)}
+.day.off{opacity:0}
+.day.we{color:var(--muted)}
+.bar{grid-row:2;border-radius:6px;padding:5px 8px;font-size:12.5px;font-weight:600;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;
+  background:oklch(var(--bar-l) var(--bar-c) var(--h));color:oklch(var(--bar-fg-l) .09 var(--h));border:0;text-align:left;font-family:var(--body)}
+.bar:hover{filter:saturate(1.4)}
+.list{display:flex;flex-direction:column;gap:12px}
+.week{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;scroll-margin-top:84px}
+.week.flash{outline:2px solid var(--accent)}
+.when{display:flex;flex-direction:column;gap:2px}
+.when .n{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:oklch(var(--chip-l) var(--chip-c) var(--h))}
+.when .d{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px}
+.body{min-width:0}
+.body h3{font-family:var(--display);font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.body h3 .hash{color:oklch(var(--chip-l) var(--chip-c) var(--h))}
+.body ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;max-width:68ch}
+.body li::marker{color:var(--muted)}
+.also{margin:10px 0 0;padding:8px 12px;background:var(--soft);border-radius:8px;font-size:14px;max-width:68ch}
+.sub{color:var(--muted);margin:0 0 8px;font-size:14px}
+footer.impl{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+footer h2{font-family:var(--display);font-size:22px;margin:0 0 10px}
+footer ul{margin:0 0 14px;padding-left:18px;max-width:68ch}
+footer p{color:var(--muted);max-width:68ch;margin:0}
+@media (max-width:560px){
+  .week{grid-template-columns:1fr;gap:6px}
+  .when{flex-direction:row;gap:10px;align-items:baseline}
+  .cal{padding:8px 6px}
+  .day{padding:3px 3px;font-size:12px}
+  .bar{font-size:11px;padding:4px 5px}
+}
+@media (prefers-reduced-motion:no-preference){.week{transition:outline-color .3s}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="kicker">2027 · Ages 13–26 · Digital-first</span>
+    <h1>Beyond the <span class="hash">#</span>hashtag</h1>
+    <p class="tag">Awareness. Action. Impact. Pick a month to see every topic placed in its own week, with the monthly campaign and discussion.</p>
+  </header>
+  <nav class="months" aria-label="Months"><div class="tabs" role="tablist" id="tabs"></div></nav>
+  <main id="main"></main>
+  <footer class="impl">
+    <h2>Every month includes</h2>
+    <ul>
+      <li>Educational social media carousels and infographics.</li>
+      <li>Short-form videos for Instagram Reels, TikTok and YouTube Shorts.</li>
+      <li>Interactive quizzes, polls and myth-versus-fact posts.</li>
+      <li>Anonymous question-and-answer opportunities.</li>
+      <li>Monthly virtual discussions with relevant professionals.</li>
+      <li>Youth-led challenges and practical activities.</li>
+      <li>Educational resources and links to relevant support organisations.</li>
+    </ul>
+    <p>Objective: a digitally accessible, youth-led awareness programme that encourages young people to become informed, responsible and active participants in addressing issues affecting their health, wellbeing, communities and futures.</p>
+  </footer>
+</div>
+
+<script>
+var YEAR = 2027;
+var MONTHS = [
+{name:"January", title:"Hydration, Skin Cancer & Sunscreen Awareness Month", act:["Protect Your Skin, Protect Your Future","A sunscreen education campaign with skin protection tips, SPF demonstrations, myth-busting content and interactive quizzes."], topics:[
+ ["Hydration",["How hydration affects your skin and overall health.","The impact of hydration on energy levels and mental focus.","Hydration myths versus facts.","Best drinks and foods for maintaining hydration."]],
+ ["Skin Cancer",["Understanding the different types of skin cancer and how they develop.","Early signs of skin cancer to look out for.","Myths and misconceptions surrounding skin cancer.","How to check your skin for unusual moles, marks or growths."]],
+ ["Sunscreen",["Choosing the right sunscreen: understanding what SPF really means.","How often to reapply sunscreen and why it matters.","Choosing sunscreen for different skin types and tones.","The importance of sunscreen, even on cloudy or cold days."]]]},
+{name:"February", title:"Health, Relationships & Digital Safety", act:["It's Not That Deep Until It Is","Scenario-based videos, anonymous question submissions, relationship red-flag quizzes and a virtual discussion on digital safety."], topics:[
+ ["Personal and Reproductive Health",["Understanding sexual and reproductive health.","The importance of regular health check-ups.","Understanding consent, boundaries and personal safety.","STI awareness, prevention and testing.","Making informed decisions about personal health."]],
+ ["Healthy Relationships",["Identifying healthy versus unhealthy relationships.","Recognising emotional manipulation and controlling behaviour.","Understanding boundaries and mutual respect.","The importance of communication and emotional maturity.","Peer pressure and making independent decisions."]],
+ ["Digital Safety",["Cyberbullying and online harassment.","Online grooming, sextortion and exploitation.","Protecting personal information and digital identities.","Understanding digital footprints and online reputations.","Recognising online scams, misinformation and fake accounts.","Responsible social media use."]]]},
+{name:"March", title:"Human Rights & TB Awareness Month", act:["Know Your Rights. Know Your Health.","An educational series covering human rights, healthcare access and TB awareness, with interactive discussions and myth-busting content."], topics:[
+ ["Human Rights",["What are human rights and why are they important?","The role of young people in advocating for human rights.","Major global human rights issues affecting young people today.","How to get involved in human rights campaigns and causes."]],
+ ["Social Justice",["What is social justice and why is it important for society?","How social justice movements have shaped history.","Youth activism: how young people can make a difference.","The relationship between human rights and social justice."]],
+ ["Tuberculosis (TB)",["Understanding tuberculosis: what is it and how does it spread?","TB symptoms and how it is diagnosed.","The global impact of TB and why it remains a concern.","How to protect yourself from TB and prevent its spread.","Addressing stigma and misconceptions surrounding TB."]],
+ ["Access to Healthcare",["The importance of accessible healthcare for everyone.","How limited healthcare access affects vulnerable populations.","Ways to promote better healthcare access in communities.","The role of young people in advocating for healthcare reform."]]]},
+{name:"April", title:"Freedom Month", act:["Freedom Is a Right, Not a Privilege","A youth-led discussion series exploring freedom, identity, democracy, religious tolerance and the responsibilities that accompany freedom."], topics:[
+ ["Freedom of Speech",["The importance of freedom of speech in a democratic society.","How freedom of speech influences social change and activism.","Understanding the limits of freedom of speech, including hate speech.","How young people can use their voices to make an impact."]],
+ ["Civil Liberties",["What are civil liberties and why do they matter?","How civil liberties have been challenged and defended throughout history.","The relationship between civil liberties and human rights.","Ways to protect civil liberties in your own country."]],
+ ["Cultural Freedom",["The role of culture in defining freedom and identity.","How cultural expression can be a form of resistance.","The impact of globalisation on cultural freedoms.","Promoting cultural diversity as a means of fostering freedom."]],
+ ["Freedom of Religion",["The right to practise religion freely and why it matters.","How freedom of religion affects personal identity and society.","Challenges to religious freedom in different parts of the world.","Ways to promote interfaith dialogue and understanding."]]]},
+{name:"May", title:"Mental Health Awareness Month", act:["Behind the Smile: Are You Really Okay?","Anonymous mental health conversations, professional Q&As, myth-busting videos and digital self-care resources."], topics:[
+ ["Mental Health Stigma",["Breaking the stigma surrounding mental health issues.","Why people avoid seeking help and how to overcome these barriers.","How mental health stigma affects young people and their wellbeing.","The importance of speaking openly about mental health."]],
+ ["Stress and Anxiety",["Understanding the difference between stress and anxiety.","Coping strategies for dealing with stress at school, university or work.","Recognising anxiety and knowing when to seek professional help.","Ways to prevent burnout and practise self-care."]],
+ ["Youth Mental Health",["Common mental health challenges affecting young people.","How social media affects mental health and self-esteem.","Building resilience to manage mental health challenges.","Maintaining mental wellbeing during school, university or work."]],
+ ["Support Systems",["How to build a supportive network for mental wellbeing.","The importance of friends and family in mental health recovery.","How to support a loved one who is struggling.","The role of mental health professionals in providing support."]]]},
+{name:"June", title:"Men's Mental Health & National Blood Donor Month", act:["Real Men Talk. Real Heroes Donate.","A campaign encouraging men to prioritise their mental health while promoting blood donation and community volunteerism."], topics:[
+ ["Men's Mental Health",["The stigma surrounding men's mental health and how to challenge it.","Common mental health struggles affecting men, including depression and anxiety.","Why it is important for men to seek help and express their emotions.","Ways to support men's mental health in relationships and communities."]],
+ ["Mental Health in the Workplace",["The impact of work-related stress on men's mental health.","How to advocate for mental health support in the workplace.","Work-life balance and its importance for mental wellbeing.","How men can contribute to healthier workplace environments."]],
+ ["Blood Donation",["The life-saving benefits of donating blood.","Who can donate blood and the process involved.","Why regular blood donation is important.","How to organise a blood donation drive in your community."]],
+ ["Benefits of Volunteering",["How volunteering and donating blood can positively affect mental wellbeing.","The personal rewards of volunteering and giving back.","Building a sense of purpose through volunteering.","Ways young people can get involved in volunteer opportunities."]]]},
+{name:"July", title:"Youth Empowerment Month", act:["The Youth Are Not Waiting","A youth empowerment series featuring young leaders, financial literacy sessions, mentorship conversations and practical leadership challenges."], topics:[
+ ["Leadership",["Developing leadership skills as a young person.","The importance of taking initiative and taking responsibility for your actions.","How young people can take on leadership roles in their communities.","The role of mentorship in developing young leaders."]],
+ ["Personal Growth",["Setting personal goals for self-improvement and success.","Overcoming self-doubt and building confidence.","Developing a growth mindset.","Creating healthy habits for personal development."]],
+ ["Youth Advocacy",["The power of youth voices in social and political change.","How to advocate for issues that matter to young people.","Using social media to amplify youth advocacy.","The role of young people in driving global movements."]],
+ ["Financial Independence",["The basics of budgeting and saving money.","How to start investing as a young person.","The importance of financial literacy and money management.","Building good credit early in life."]]]},
+{name:"August", title:"National Women's Month & Bone Marrow and Leukemia Awareness Month", act:["Her Voice. Her Health. Her Future.","Celebrating women's achievements while raising awareness about women's health, leukemia and the importance of bone marrow donation."], topics:[
+ ["Women's Empowerment",["The importance of empowering women and girls globally.","Supporting women in leadership and the workplace.","The role of education in empowering young women.","Celebrating women's achievements throughout history and today."]],
+ ["Leukemia Awareness",["Understanding leukemia and its symptoms.","How leukemia affects young people and their families.","The importance of early diagnosis and treatment.","Ways to support leukemia patients and their families."]],
+ ["Bone Marrow Donation",["The process of donating bone marrow and how it saves lives.","How bone marrow donation helps leukemia patients and others.","Myths versus facts about bone marrow donation.","The importance of becoming a registered bone marrow donor."]],
+ ["Women's Health",["Common health issues affecting women and how to prevent them.","The importance of regular health screenings.","Maintaining mental, emotional and physical wellbeing.","Women's reproductive health and understanding your body."]]]},
+{name:"September", title:"Eye Care Awareness, Heart Awareness & National Oral Health Month", act:["Check It Before You Regret It","An interactive health campaign featuring eye, heart and oral health tips, preventive care checklists and professional health discussions."], topics:[
+ ["Eye Care",["The importance of regular eye examinations and vision screenings.","Protecting your eyes from digital strain and UV damage.","Common eye conditions and how to prevent them.","The relationship between nutrition and eye health."]],
+ ["Heart Health",["Maintaining a healthy heart through diet and exercise.","Risk factors for heart disease and how to reduce them.","How stress and mental health affect heart health.","The importance of heart health among young people and preventing early-onset heart disease."]],
+ ["Oral Health",["The importance of daily brushing and flossing.","How oral health affects overall health and wellbeing.","The role of diet in maintaining healthy teeth and gums.","Preventing cavities, gum disease and other dental problems."]],
+ ["Prevention and Early Detection",["How early detection can prevent serious health conditions, including heart disease and oral cancer.","The importance of preventive healthcare practices among young people.","Health screenings relevant to young adults.","Understanding the role of regular check-ups in maintaining good health."]]]},
+{name:"October", title:"ADHD Awareness Month & Breast Cancer Awareness Month", act:["Different Minds. Stronger Together.","An awareness campaign exploring neurodiversity, ADHD and breast cancer, with professional interviews, survivor stories and educational resources."], topics:[
+ ["ADHD",["Understanding ADHD and how it affects young people.","ADHD myths versus facts.","Coping strategies for managing ADHD at school, university or work.","How to support someone living with ADHD."]],
+ ["Breast Cancer",["Understanding breast cancer risk factors and ways to reduce risk.","Breast awareness: recognising unusual changes in your breasts.","The importance of early detection and appropriate screening.","Sharing stories of breast cancer survivors and their experiences."]],
+ ["Managing ADHD",["The benefits of therapy and medication in ADHD management.","Building structured routines to manage ADHD symptoms.","Using technology and applications to support ADHD management.","Understanding the impact of ADHD on relationships and navigating these challenges."]],
+ ["Support for Cancer Patients",["Providing emotional support to someone diagnosed with breast cancer.","Ways to fundraise for cancer research and patient support.","Coping with grief and loss associated with cancer.","Understanding the mental health impact of cancer diagnosis and treatment."]]]},
+{name:"November", title:"Red Ribbon Month", act:["Your Life. Your Choice. Your Future.","A substance abuse prevention campaign featuring educational videos, recovery conversations, peer-pressure scenarios and information about support services."], topics:[
+ ["Drug Prevention",["Understanding the dangers of drug use and addiction among young people.","How to say no to drugs in social situations.","The role of peer pressure in substance use and ways to resist it.","The importance of education and awareness in preventing substance abuse."]],
+ ["Addiction Recovery",["Understanding the recovery process and the importance of support.","How addiction affects families and communities.","The importance of mental health support in addiction recovery.","How young people can support someone in recovery."]],
+ ["Building a Healthy Lifestyle",["How a healthy lifestyle can support the prevention of substance misuse and addiction.","The role of exercise and nutrition in maintaining physical and mental wellbeing.","Developing healthy coping mechanisms for stress and emotional challenges.","Building positive habits and choosing healthy recreational activities."]]]}
+];
+var HUES = [265,305,350,45,185,150];
+var MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var PUSH = ["Educational carousels and infographics.","Short-form videos for Reels, TikTok and YouTube Shorts.","Quizzes, polls and myth-versus-fact posts.","Anonymous question-and-answer opportunities.","Youth-led challenges and practical activities."];
+var DISCUSS = ["Monthly virtual discussion with relevant professionals.","Recap of the month's topics.","Educational resources and links to relevant support organisations."];
+
+function weeksOf(y, m){
+  var last = new Date(y, m+1, 0).getDate(), segs = [], s = 1;
+  for (var d = 1; d <= last; d++){
+    var dow = (new Date(y, m, d).getDay() + 6) % 7;      // Monday = 0
+    if (dow === 6 || d === last){ segs.push([s, d]); s = d + 1; }
+  }
+  if (segs.length > 1 && segs[0][1] - segs[0][0] + 1 <= 2){ segs[1][0] = segs[0][0]; segs.shift(); }
+  var L = segs.length;
+  if (L > 1 && segs[L-1][1] - segs[L-1][0] + 1 <= 2){ segs[L-2][1] = segs[L-1][1]; segs.pop(); }
+  return segs;
+}
+function plan(mi){
+  var M = MONTHS[mi], segs = weeksOf(YEAR, mi), n = M.topics.length, w = segs.length, out = [];
+  for (var i = 0; i < w; i++){
+    var seg = segs[i], item = {s:seg[0], e:seg[1]};
+    if (i < n){
+      item.title = M.topics[i][0]; item.bullets = M.topics[i][1];
+      if (i === w-1) item.also = "Monthly virtual discussion with relevant professionals, plus a recap of the month.";
+    } else if (i === w-1){
+      item.title = "Virtual discussion and recap"; item.bullets = DISCUSS;
+    } else {
+      item.title = "Interactive push"; item.bullets = PUSH;
+      item.sub = "Keeps the month's topics moving with the campaign formats.";
+    }
+    out.push(item);
+  }
+  return out;
+}
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function fmt(mi, s, e){ return (s === e ? s : s + "–" + e) + " " + MN[mi]; }
+
+var current = 0;
+function render(mi){
+  current = mi;
+  var M = MONTHS[mi], weeks = plan(mi), main = document.getElementById("main");
+  main.textContent = "";
+  var head = el("div","mhead");
+  head.appendChild(el("h2",null,M.name + " 2027"));
+  head.appendChild(el("p","themes",M.title));
+  var act = el("div","activation");
+  act.appendChild(el("b",null,"Monthly campaign"));
+  act.appendChild(el("q",null,M.act[0]));
+  act.appendChild(el("p",null,M.act[1]));
+  head.appendChild(act);
+  main.appendChild(head);
+
+  // calendar grid
+  var cal = el("div","cal"), dow = el("div","dow");
+  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d){ dow.appendChild(el("div",null,d)); });
+  cal.appendChild(dow);
+  var last = new Date(YEAR, mi+1, 0).getDate(), first = (new Date(YEAR, mi, 1).getDay() + 6) % 7;
+  var rowStart = 1 - first;
+  while (rowStart <= last){
+    var row = el("div","wk"), cols = {};
+    for (var c = 0; c < 7; c++){
+      var d = rowStart + c, cell = el("div","day" + (c > 4 ? " we" : ""));
+      if (d < 1 || d > last){ cell.className += " off"; cell.textContent = "0"; }
+      else {
+        cell.textContent = d;
+        for (var k = 0; k < weeks.length; k++) if (d >= weeks[k].s && d <= weeks[k].e){ (cols[k] = cols[k] || []).push(c); }
+      }
+      cell.style.gridRow = "1"; cell.style.gridColumn = (c+1);
+      row.appendChild(cell);
+    }
+    Object.keys(cols).forEach(function(k){
+      var cs = cols[k], b = el("button","bar","#" + weeks[k].title);
+      b.type = "button"; b.title = weeks[k].title;
+      b.style.setProperty("--h", HUES[k % HUES.length]);
+      b.style.gridColumn = (cs[0]+1) + " / " + (cs[cs.length-1]+2);
+      b.addEventListener("click", function(){ jump(k); });
+      row.appendChild(b);
+    });
+    cal.appendChild(row);
+    rowStart += 7;
+  }
+  main.appendChild(cal);
+
+  var list = el("div","list");
+  weeks.forEach(function(wk, i){
+    var card = el("section","week"); card.id = "wk" + i;
+    card.style.setProperty("--h", HUES[i % HUES.length]);
+    var when = el("div","when");
+    when.appendChild(el("span","n","Week " + (i+1)));
+    when.appendChild(el("span","d",fmt(mi, wk.s, wk.e)));
+    var body = el("div","body");
+    var h = el("h3"); h.appendChild(el("span","hash","# ")); h.appendChild(document.createTextNode(wk.title));
+    body.appendChild(h);
+    if (wk.sub) body.appendChild(el("p","sub",wk.sub));
+    var ul = el("ul"); wk.bullets.forEach(function(t){ ul.appendChild(el("li",null,t)); });
+    body.appendChild(ul);
+    if (wk.also) body.appendChild(el("p","also",wk.also));
+    card.appendChild(when); card.appendChild(body); list.appendChild(card);
+  });
+  main.appendChild(list);
+
+  document.querySelectorAll("#tabs button").forEach(function(b, i){ b.setAttribute("aria-selected", i === mi ? "true" : "false"); });
+  document.title = M.name + " 2027 · Youth Awareness Calendar";
+}
+function jump(i){
+  var c = document.getElementById("wk" + i); if (!c) return;
+  c.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  c.classList.add("flash"); setTimeout(function(){ c.classList.remove("flash"); }, 1400);
+}
+function monthFromHash(){
+  var h = (location.hash || "").replace("#","").toLowerCase();
+  for (var i = 0; i < MONTHS.length; i++) if (MONTHS[i].name.toLowerCase() === h) return i;
+  return 0;
+}
+var tabs = document.getElementById("tabs");
+MONTHS.forEach(function(M, i){
+  var b = el("button",null,MN[i]); b.type = "button"; b.setAttribute("role","tab");
+  b.addEventListener("click", function(){ location.hash = M.name.toLowerCase(); });
+  tabs.appendChild(b);
+});
+window.addEventListener("hashchange", function(){ render(monthFromHash()); window.scrollTo(0,0); });
+render(monthFromHash());
+</script>
+
+</body>
+</html>
